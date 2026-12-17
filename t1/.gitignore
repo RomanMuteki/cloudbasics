@@ -1,0 +1,4 @@
+.env
+.smoke_state.json
+__pycache__/
+*.py[cod]
