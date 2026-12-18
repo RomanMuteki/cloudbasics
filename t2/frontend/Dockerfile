@@ -8,8 +8,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 COPY app.py .
 
-RUN addgroup -S app && adduser -S -G app app
-USER app
+RUN addgroup -S -g 10001 app && adduser -S -D -H -u 10001 -G app app
+USER 10001:10001
 
 EXPOSE 8080
 HEALTHCHECK --interval=10s --timeout=2s --start-period=3s --retries=3 \

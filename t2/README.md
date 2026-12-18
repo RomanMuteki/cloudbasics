@@ -27,7 +27,8 @@ t2/
 │   ├── frontend-deployment.yaml  # 2 реплики frontend
 │   └── frontend-service.yaml     # внешний LoadBalancer, порт 80
 ├── tests/
-│   └── smoke_test.py             # локальный сквозной тест
+│   ├── smoke_test.py             # локальный сквозной тест
+│   └── k8s_smoke_test.py         # тест развернутой системы и репликации
 └── README.md
 ```
 
@@ -38,7 +39,7 @@ t2/
 - `docker` и `kubectl`, доступные в терминале.
 - Для локального теста — Python 3.10 или новее. Устанавливать библиотеки не нужно.
 
-Все команды ниже выполняются из каталога `A:\educ\clouds\t2`.
+Все команды ниже выполняются из каталога `...\clouds\t2`.
 
 ## 1. Локальная проверка приложений
 
@@ -115,7 +116,15 @@ curl.exe -X POST -H "Content-Type: text/plain" --data "hello" http://localhost/s
 
 В ответе должны быть `"method": "POST"` и `"path": "/submit?source=test"`.
 
-### Проверка репликации backend
+### Автоматический Kubernetes-тест
+
+```powershell
+python tests/k8s_smoke_test.py --url http://localhost --requests 30
+```
+
+Тест проверяет frontend health check, проксирование GET и POST, а также распределение запросов между несколькими backend pod. Ожидаемый результат: `Kubernetes smoke test passed` и список pod с количеством обработанных запросов.
+
+### Проверка репликации backend вручную
 
 Выполнить несколько запросов и сгруппировать ответы по имени pod:
 
